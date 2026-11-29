@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "NGP Memories" "\0"
             VALUE "FileDescription", "NGP Memories" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "laptop_app" "\0"
+            VALUE "InternalName", "NGP-Memories" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 NGP Memories. All rights reserved." "\0"
-            VALUE "OriginalFilename", "laptop_app.exe" "\0"
+            VALUE "OriginalFilename", "NGP-Memories.exe" "\0"
             VALUE "ProductName", "NGP Memories" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

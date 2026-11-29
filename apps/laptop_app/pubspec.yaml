@@ -68,6 +68,7 @@ msix_config:
   identity_name: NGPMemories.Laptop
   publisher: CN=NGP Memories Test
   msix_version: 1.0.1.0
+  output_name: NGP-Memories
   logo_path: windows\msix\app_icon.png
   languages: ar, en
   # The phone connects to the laptop's server on the local network.
