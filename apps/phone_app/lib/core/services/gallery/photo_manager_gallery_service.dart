@@ -200,16 +200,22 @@ class PhotoManagerGalleryService implements GalleryService {
       _ => null,
     };
     if (kind == null) return null;
+    final takenAt = entity.createDateTime.toUtc();
     final title = entity.title;
     return GalleryAsset(
       id: entity.id,
       kind: kind,
-      takenAt: entity.createDateTime.toUtc(),
+      takenAt: takenAt,
       modifiedAtSeconds: entity.modifiedDateSecond ?? 0,
       size: await entity.fileSize,
-      filename: title != null && title.isNotEmpty
-          ? title
-          : await entity.titleAsync,
+      filename: galleryFilename(
+        title: title != null && title.isNotEmpty
+            ? title
+            : await entity.titleAsync,
+        kind: kind,
+        takenAt: takenAt,
+        mimeType: entity.mimeType,
+      ),
     );
   }
 }

@@ -29,6 +29,45 @@ class GalleryAsset {
   final String filename;
 }
 
+/// The gallery's [title], or a name made from [takenAt] and the type when it has none (some
+/// galleries, older Huawei phones among them, report no display name). The laptop refuses an
+/// inventory with an empty name, so one unnamed file would otherwise fail the whole backup.
+String galleryFilename({
+  required String? title,
+  required GalleryMediaKind kind,
+  required DateTime takenAt,
+  String? mimeType,
+}) {
+  if (title != null && title.trim().isNotEmpty) return title;
+  String two(int value) => value.toString().padLeft(2, '0');
+  final t = takenAt.toUtc();
+  final stamp =
+      '${t.year.toString().padLeft(4, '0')}${two(t.month)}${two(t.day)}_'
+      '${two(t.hour)}${two(t.minute)}${two(t.second)}';
+  final isVideo = kind == GalleryMediaKind.video;
+  final extension =
+      _extensions[mimeType?.toLowerCase()] ?? (isVideo ? 'mp4' : 'jpg');
+  return '${isVideo ? 'VID' : 'IMG'}_$stamp.$extension';
+}
+
+const _extensions = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+  'image/bmp': 'bmp',
+  'image/x-ms-bmp': 'bmp',
+  'image/x-adobe-dng': 'dng',
+  'video/mp4': 'mp4',
+  'video/3gpp': '3gp',
+  'video/quicktime': 'mov',
+  'video/x-matroska': 'mkv',
+  'video/webm': 'webm',
+};
+
 /// A user album and how many photos and videos it holds.
 class GalleryAlbum {
   const GalleryAlbum({required this.name, required this.count});
