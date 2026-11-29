@@ -1,0 +1,9 @@
+name: ngp_memories_workspace
+publish_to: none
+environment:
+  sdk: ^3.12.2
+workspace:
+  - packages/memories_core
+  - packages/memories_server
+  - apps/laptop_app
+  - apps/phone_app

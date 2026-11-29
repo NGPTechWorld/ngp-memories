@@ -1,0 +1,67 @@
+name: memories-ci
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check .fvmrc matches the CI Flutter version
+        run: grep -q '"3.44.2"' .fvmrc
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed packages
+      - run: dart analyze --fatal-infos packages
+      - run: dart test
+        working-directory: packages/memories_core
+      - run: dart test
+        working-directory: packages/memories_server
+  phone_app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/phone_app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: dart format --set-exit-if-changed .
+      - run: flutter test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: flutter build apk --debug
+  laptop_app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/laptop_app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: dart format --set-exit-if-changed .
+      - run: flutter test
+  laptop_app_windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/laptop_app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.2
+      - run: flutter pub get
+      - run: flutter build windows --debug

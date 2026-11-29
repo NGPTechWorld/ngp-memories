@@ -1,0 +1,80 @@
+name: laptop_app
+description: NGP Memories on the laptop - receives and verifies phone backups over Wi-Fi.
+publish_to: none
+version: 1.0.1+2
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  bonsoir: ^7.1.5
+  file_picker: ^13.4.1
+  get: ^4.7.3
+  memories_core: any
+  memories_server: any
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  qr_flutter: ^4.1.0
+  tray_manager: ^0.5.3
+  url_launcher: ^6.3.2
+  window_manager: ^0.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  msix: ^3.18.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/lang/
+    - assets/images/
+    - assets/legal/
+  fonts:
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: IBM Plex Sans
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSans-Bold.ttf
+          weight: 700
+
+# Microsoft Store package (`fvm dart run msix:create --store`). The Store signs it, so users get no
+# SmartScreen warning. identity_name / publisher / publisher_display_name must be copied from
+# Partner Center (Product identity) before a Store build; the values below only work for a local
+# test package.
+msix_config:
+  display_name: NGP Memories
+  publisher_display_name: NGP Memories
+  identity_name: NGPMemories.Laptop
+  publisher: CN=NGP Memories Test
+  msix_version: 1.0.1.0
+  logo_path: windows\msix\app_icon.png
+  languages: ar, en
+  # The phone connects to the laptop's server on the local network.
+  capabilities: internetClientServer, privateNetworkClientServer
+  # Starts hidden in the tray at sign-in; users turn it off in Windows Settings > Apps > Startup.
+  startup_task:
+    task_id: NGPMemoriesStartup
+    enabled: true
+    parameters: --autostart
+  install_certificate: false

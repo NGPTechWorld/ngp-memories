@@ -1,0 +1,11 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - prefer_single_quotes
+    - prefer_const_constructors
+    - prefer_final_locals
+    - require_trailing_commas
+    - avoid_print
+    - always_declare_return_types
+    - use_build_context_synchronously

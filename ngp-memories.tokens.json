@@ -1,0 +1,101 @@
+{
+  "name": "NGP Memories",
+  "version": 1,
+  "colorFormat": "#RRGGBB",
+  "themes": {
+    "light": {
+      "brightness": "light",
+      "colorScheme": {
+        "primary": "#164C42",
+        "onPrimary": "#FFFFFF",
+        "primaryContainer": "#E0EEE8",
+        "onPrimaryContainer": "#164C42",
+        "secondary": "#805246",
+        "onSecondary": "#FFFFFF",
+        "surface": "#FBF7EF",
+        "onSurface": "#262C27",
+        "surfaceContainer": "#FFFDF8",
+        "onSurfaceVariant": "#515B53",
+        "outline": "#727A71",
+        "error": "#972F39",
+        "onError": "#FFFFFF",
+        "errorContainer": "#F8E4E4",
+        "onErrorContainer": "#972F39"
+      },
+      "status": {
+        "verified": { "surface": "#E0EEE8", "onSurface": "#215544" },
+        "copying": { "surface": "#E8EFF5", "onSurface": "#335571" },
+        "pending": { "surface": "#FAEBD2", "onSurface": "#754A10" },
+        "error": { "surface": "#F8E4E4", "onSurface": "#972F39" }
+      }
+    },
+    "dark": {
+      "brightness": "dark",
+      "colorScheme": {
+        "primary": "#9DCCBC",
+        "onPrimary": "#112E27",
+        "primaryContainer": "#213C33",
+        "onPrimaryContainer": "#BCE4D0",
+        "secondary": "#E7B7A7",
+        "onSecondary": "#3E271F",
+        "surface": "#1B211E",
+        "onSurface": "#F4F0E8",
+        "surfaceContainer": "#262D28",
+        "onSurfaceVariant": "#BBC4BA",
+        "outline": "#8A988F",
+        "error": "#F6ABA9",
+        "onError": "#451B21",
+        "errorContainer": "#48292D",
+        "onErrorContainer": "#F6ABA9"
+      },
+      "status": {
+        "verified": { "surface": "#213C33", "onSurface": "#BCE4D0" },
+        "copying": { "surface": "#273844", "onSurface": "#BBD9F0" },
+        "pending": { "surface": "#433421", "onSurface": "#F4D29C" },
+        "error": { "surface": "#48292D", "onSurface": "#F6ABA9" }
+      }
+    }
+  },
+  "brandIcon": {
+    "background": "#164C42",
+    "frontCard": "#FBF7EF",
+    "rearCard": "#B8CCA9"
+  },
+  "typography": {
+    "license": "OFL-1.1",
+    "locales": {
+      "ar": { "fontFamily": "IBM Plex Sans Arabic", "fontFamilyFallback": ["IBM Plex Sans"], "direction": "rtl" },
+      "en": { "fontFamily": "IBM Plex Sans", "fontFamilyFallback": ["IBM Plex Sans Arabic"], "direction": "ltr" }
+    },
+    "styles": {
+      "headlineSmall": { "fontSize": 24, "fontWeight": 600, "height": { "ar": 1.5, "en": 1.33 }, "letterSpacing": 0 },
+      "titleMedium": { "fontSize": 18, "fontWeight": 600, "height": { "ar": 1.5, "en": 1.33 }, "letterSpacing": 0 },
+      "bodyLarge": { "fontSize": 16, "fontWeight": 400, "height": { "ar": 1.625, "en": 1.5 }, "letterSpacing": 0 },
+      "bodySmall": { "fontSize": 13, "fontWeight": 400, "height": { "ar": 1.6, "en": 1.45 }, "letterSpacing": 0 },
+      "labelLarge": { "fontSize": 14, "fontWeight": 500, "height": { "ar": 1.5, "en": 1.4 }, "letterSpacing": 0 },
+      "displaySmall": { "fontSize": 32, "fontWeight": 600, "height": { "ar": 1.25, "en": 1.25 }, "letterSpacing": 0 }
+    }
+  },
+  "spacing": {
+    "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+    "pageMobile": 20,
+    "pageDesktop": 32,
+    "cardPadding": 24,
+    "sectionGap": 24,
+    "contentGap": 16,
+    "iconLabelGap": 8
+  },
+  "radii": { "card": 20, "button": 12, "input": 12, "statusChip": 999 },
+  "iconography": { "sizes": { "status": 20, "regular": 24 }, "strokeWidth": 1.75 },
+  "layout": { "contentMaxWidth": 960, "twoColumnBreakpoint": 900, "targetMinSize": 48, "focusStrokeWidth": 2 },
+  "flutter": {
+    "useMaterial3": true,
+    "themeColors": "ColorScheme",
+    "typography": "TextTheme",
+    "customTokens": "ThemeExtension",
+    "canvasColorRole": "surface",
+    "cardColorRole": "surfaceContainer",
+    "statusIconColorRole": "onSurface",
+    "focusColorRole": "outline"
+  }
+}

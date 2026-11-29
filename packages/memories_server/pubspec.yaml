@@ -1,0 +1,17 @@
+name: memories_server
+description: The laptop-side HTTPS backup server of NGP Memories.
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.12.2
+dependencies:
+  basic_utils: ^5.8.2
+  crypto: ^3.0.6
+  memories_core: any
+  path: ^1.9.1
+  shelf: ^1.4.2
+  shelf_router: ^1.1.4
+dev_dependencies:
+  dio: ^5.9.2
+  lints: ^6.0.0
+  test: ^1.26.0

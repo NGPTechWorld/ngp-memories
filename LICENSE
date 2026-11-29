@@ -1,0 +1,31 @@
+NGP Memories — Source-Available License (Read Only)
+
+Copyright (c) 2026 NGP Memories. All rights reserved.
+
+The source code in this repository is made available so that anyone can read
+it and verify how the NGP Memories apps handle their data.
+
+You MAY:
+  - view and read the source code;
+  - build it on your own devices solely to verify that the published apps
+    behave as the code describes;
+  - discuss it and quote short excerpts for review, security research or
+    commentary.
+
+You MAY NOT, without prior written permission:
+  - use the code, or any part of it, in another product or service;
+  - copy, modify, merge, publish, distribute, sublicense or sell the code or
+    any work derived from it;
+  - publish builds of the apps, modified or not;
+  - use the "NGP Memories" name, logo or brand.
+
+Reporting security issues as described in SECURITY.md is welcome and does not
+require permission.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Permissions: info@ngptechworld.com
