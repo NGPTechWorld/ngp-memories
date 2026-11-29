@@ -34,7 +34,9 @@ class ImpGalleryRepository extends GetxService implements GalleryRepository {
       return null;
     }
     final base = p.normalize(p.absolute(root));
-    final parts = relativePath.split(RegExp(r'[\/]'));
+    // Both separators on every OS: on macOS a backslash is not a separator, so `..\x.jpg` would
+    // otherwise stay one name and dodge the `..` check.
+    final parts = relativePath.split(RegExp(r'[\\/]'));
     final resolved = p.normalize(p.joinAll([base, ...parts]));
     if (!p.isWithin(base, resolved)) return null;
     final first = p.split(p.relative(resolved, from: base)).first;
